@@ -4,7 +4,8 @@
 
 - Source: https://www.kaggle.com/competitions/store-sales-time-series-forecasting
 - Citation: Alexis Cook, DanB, inversion, Ryan Holbrook (2021). *Store Sales – Time Series Forecasting*. Kaggle.
-- Licence: governed by the competition's **Rules** tab, which you must accept before downloading. The exact terms are to be copied here verbatim from the Rules page by the repository owner; until then, treat use as limited to the competition's stated purposes and non-redistribution. **Raw files are never committed** (see `.gitignore`).
+- Licence (read from the competition Rules page on 2026-12-14): the competition-specific terms state *"DATA ACCESS AND USE: Competition Use and Academic, Non-Commercial Use Only"*. General Rule 7A permits non-commercial use, including academic research and education. Rule 7B forbids redistributing or publishing the data to anyone not participating in the competition. The Rules page states that rules acceptance is not required for this competition, but a signed-in Kaggle account is needed to download.
+- Consequences for this repository: it is used for academic, non-commercial research only; **raw files are never committed** (see `.gitignore`); only derived aggregate results, plots and the checksum audit are published; anyone reproducing the work downloads the data themselves from Kaggle.
 
 ### How to obtain
 1. Sign in to Kaggle, open the competition, accept the rules.
