@@ -1,0 +1,6 @@
+,MAE,MAE,RMSE,RMSE,WAPE,WAPE,RMSLE,RMSLE
+,mean,std,mean,std,mean,std,mean,std
+model,,,,,,,,
+moving_average_28,115.5568,6.0652,415.1062,43.9957,0.2387,0.0119,0.4829,0.0285
+seasonal_ma_4w,69.4191,6.7066,264.9382,37.1951,0.1432,0.0099,0.4517,0.0302
+seasonal_naive_7,78.7831,10.0471,311.1576,41.1207,0.1625,0.0165,0.523,0.005

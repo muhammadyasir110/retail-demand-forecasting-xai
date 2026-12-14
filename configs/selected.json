@@ -1,0 +1,5 @@
+{
+  "xgb": "xgb_d8_lr05",
+  "ridge": "ridge_a0.1",
+  "selected_on": "mean WAPE over folds 1-3"
+}

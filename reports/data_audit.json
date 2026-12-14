@@ -1,0 +1,76 @@
+{
+  "raw_dir": "data/raw/favorita",
+  "files": {
+    "train.csv": {
+      "present": true,
+      "rows": 3000888,
+      "sha256": "99a1b7f4241821df10fa71f23abdd71c634f71f901e3cab1400c0f0c583f862c",
+      "bytes": 121800373,
+      "nulls": {},
+      "date_min": "2013-01-01",
+      "date_max": "2017-08-15",
+      "n_dates": 1684,
+      "n_stores": 54,
+      "n_families": 33,
+      "n_series": 1782,
+      "negative_sales": 0,
+      "zero_sales_share": 0.3129506999261552,
+      "non_integer_sales_share": 0.15399208500950384,
+      "missing_calendar_dates": [
+        "2013-12-25",
+        "2014-12-25",
+        "2015-12-25",
+        "2016-12-25"
+      ]
+    },
+    "test.csv": {
+      "present": true,
+      "rows": 28512,
+      "sha256": "087ec1ecec76dbba9ea2adb48b8b2fd527c7c59adb82b0dfb9f6f82739400d26",
+      "bytes": 1022269,
+      "nulls": {},
+      "date_min": "2017-08-16",
+      "date_max": "2017-08-31",
+      "n_dates": 16
+    },
+    "stores.csv": {
+      "present": true,
+      "rows": 54,
+      "sha256": "af503b2bce11d7906d249f81cc0598f10e2addcc9f6c59aa2d95c9f2652c296b",
+      "bytes": 1387,
+      "nulls": {}
+    },
+    "oil.csv": {
+      "present": true,
+      "rows": 1218,
+      "sha256": "944b23b857580f9d804399346fd3ed69bffcb7facfd98c55fdb408b8d057cca7",
+      "bytes": 20580,
+      "nulls": {
+        "dcoilwtico": 43
+      },
+      "date_min": "2013-01-01",
+      "date_max": "2017-08-31",
+      "n_dates": 1218
+    },
+    "holidays_events.csv": {
+      "present": true,
+      "rows": 350,
+      "sha256": "81a183d6c4d691b57f84a0fde6bbf734a5b3c36a74b97378bf33a592648e2999",
+      "bytes": 22309,
+      "nulls": {},
+      "date_min": "2012-03-02",
+      "date_max": "2017-12-26",
+      "n_dates": 312
+    },
+    "transactions.csv": {
+      "present": true,
+      "rows": 83488,
+      "sha256": "e116384a6981af74932832436aa2f6a43121f77ca81accc44e3a5160158ca03c",
+      "bytes": 1552637,
+      "nulls": {},
+      "date_min": "2013-01-01",
+      "date_max": "2017-08-15",
+      "n_dates": 1682
+    }
+  }
+}

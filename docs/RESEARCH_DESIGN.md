@@ -81,6 +81,9 @@ Seeds, configs and package versions are logged to MLflow (`mlruns/`, local) and 
 ## 9. Change log
 
 - 2026-12-14: v0.1 design written before data access.
+- 2026-12-14 (after audit, before any model fit): files match the expected schema; 3,000,888 rows, 1,782 series, 2013-01-01 to 2017-08-15; four 25-December dates are absent (re-inserted as closed days, `closed_day` added as a known-in-advance feature). 53 series never record a sale; 792 series start after March 2013 (families that begin being recorded later across stores), so training origins start 2015-08-01, after these structural zeros. 96 series are all-zero in the last 56 days. Demand classes (last 365 dev days): smooth 1106, erratic 278, intermittent 226, lumpy 106, insufficient 66. The month after the 16-Apr-2016 earthquake has about 18% higher national sales than the month before; this is handled in E7, not removed.
+- 2026-12-14: the MLflow file backend is deprecated in the installed version; tracking uses a local SQLite store (`mlflow.db`, not committed).
+- 2026-12-14: the statsmodels ETS-per-series baseline is deferred; E1 uses three naive baselines, and seasonal MA (4 weeks) is the reference baseline.
 
 ## References (each verified to exist on 2026-12-14)
 

@@ -1,0 +1,13 @@
+model,fold,fit_predict_s
+ridge,1,17.2
+random_forest,1,100.3
+xgboost,1,92.6
+ridge,2,14.5
+random_forest,2,112.8
+xgboost,2,121.6
+ridge,3,21.4
+random_forest,3,110.6
+xgboost,3,108.1
+ridge,4,14.9
+random_forest,4,121.4
+xgboost,4,137.0

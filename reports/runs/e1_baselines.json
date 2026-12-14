@@ -1,0 +1,37 @@
+{
+  "experiment": "E1 baselines",
+  "folds": [
+    {
+      "fold": 1,
+      "train_end": "2017-05-27",
+      "val_start": "2017-05-28",
+      "val_end": "2017-06-12"
+    },
+    {
+      "fold": 2,
+      "train_end": "2017-06-12",
+      "val_start": "2017-06-13",
+      "val_end": "2017-06-28"
+    },
+    {
+      "fold": 3,
+      "train_end": "2017-06-28",
+      "val_start": "2017-06-29",
+      "val_end": "2017-07-14"
+    },
+    {
+      "fold": 4,
+      "train_end": "2017-07-14",
+      "val_start": "2017-07-15",
+      "val_end": "2017-07-30"
+    }
+  ],
+  "final_test_window_untouched": [
+    "2017-07-31",
+    "2017-08-15"
+  ],
+  "horizon": 16,
+  "python": "3.13.18",
+  "pandas": "3.0.5",
+  "runtime_s": 5.8
+}
