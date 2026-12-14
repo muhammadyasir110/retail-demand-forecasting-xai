@@ -10,3 +10,4 @@ streamlit==1.68.0
 pytest==9.1.1
 pyarrow==26.0.1
 torch==2.15.0  # optional, only for the Temporal CNN experiment
+plotly==7.2.0

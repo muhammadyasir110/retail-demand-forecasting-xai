@@ -41,11 +41,11 @@ def split(f, use_cols):
 if WHAT in ("e3", "all"):
     groups = feature_groups(cols)
     rows = []
-    for f in folds[1:]:  # folds 2-4, 300 rounds: a cheaper but identical-protocol comparison
+    for f in folds[2:]:  # folds 3-4, 250 rounds: compute-limited but identical protocol for every group
         for gname, gcols in [("none", [])] + list(groups.items()):
             use = [c for c in cols if c not in gcols]
             Xtr, ytr, Xva, va = split(f, use)
-            p = XGB(**{**CFG, "n_estimators": 300}).fit(Xtr, ytr).predict(Xva)
+            p = XGB(**{**CFG, "n_estimators": 250}).fit(Xtr, ytr).predict(Xva)
             rows.append({"removed_group": gname, "n_removed": len(gcols), "fold": f.fold,
                          "WAPE": M.wape(va.y, p), "RMSLE": M.rmsle(va.y, p)})
             print(rows[-1], flush=True)

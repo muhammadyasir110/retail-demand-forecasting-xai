@@ -1,0 +1,15 @@
+{
+  "xgb_quantile_folds2_4": {
+    "coverage80": 0.8639637111859334,
+    "width80": 202.13893405414638,
+    "pinball10": 12.991354683177747,
+    "pinball90": 17.424843676839238
+  },
+  "residual_quantile_baseline_folds2_4": {
+    "coverage80": 0.7037387766554434,
+    "width80": 182.95958873347203,
+    "pinball10": 16.85288279597648,
+    "pinball90": 23.316180904297983
+  },
+  "xgb_quantile_all_folds_coverage80": 0.8618914842873177
+}
