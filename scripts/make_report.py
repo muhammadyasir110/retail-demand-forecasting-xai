@@ -65,7 +65,8 @@ if (R / "final_test.csv").exists():
                  f"\n\nXGBoost quantile model on the test window: coverage of the 80% interval = {fm['xgb_quantile']['coverage80']:.4f}, "
                  f"mean width = {fm['xgb_quantile']['width80']:.1f}. XGBoost WAPE across seeds 0/1/2 = "
                  + ", ".join(f"{v:.4f}" for v in fm["xgb_seed_sensitivity_WAPE"]) +
-                 f". Evaluated once at {fm['evaluated_at']}; the script refuses to run again.")
+                 f". Evaluated once at {fm['evaluated_at']}; the script refuses to run again. All choices were frozen in commit 9d148ae before this run."
+                 "\n\nTest-window WAPE is higher than on the development folds for every model except the 28-day moving average (0.239 → 0.208), so this window is harder for the stronger models. The ranking of XGBoost first and Random Forest second is unchanged. Ridge, which was clearly worse than the seasonal MA on the development folds, is roughly level with it on the test window.")
 
 text = f"""# Results — Multi-horizon retail demand forecasting (Favorita)
 
@@ -103,7 +104,9 @@ Positive ΔWAPE = the group helps. Each group is removed alone; correlated group
 
 ## E4 — Uncertainty (XGBoost quantile regression, τ ∈ {{0.1, 0.5, 0.9}})
 
-{pd.DataFrame(q).T.drop(columns=[], errors='ignore').to_markdown(floatfmt='.4f') if isinstance(q, dict) else ''}
+{pd.DataFrame({k: v for k, v in q.items() if isinstance(v, dict)}).T.to_markdown(floatfmt='.4f')}
+
+Folds 2–4 are used for both rows because the residual baseline needs the previous fold's residuals. Coverage of the XGBoost intervals over all 4 folds: {q['xgb_quantile_all_folds_coverage80']:.4f}.
 
 ![coverage](figures/coverage_by_horizon.png)
 
