@@ -63,7 +63,7 @@ actual = Y[:, o_idx[0] : o_idx[-1] + H + 1]
 h0, h1 = dates.get_loc(pd.Timestamp("2016-07-01")), dates.get_loc(FREEZE)
 np.savez_compressed(
     ROOT / "data/processed/inventory_forecasts.npz",
-    series_ids=m["series_ids"], dates=origins.astype(str).to_numpy(), actual=actual,
+    series_ids=np.asarray(m["series_ids"], dtype=str), dates=origins.astype(str).to_numpy(), actual=actual,
     F_xgb=F, F_sma=F_sma, hist_actual=Y[:, h0 : h1 + 1],
     meta=json.dumps({"interface": "v1", "freeze": str(FREEZE.date()), "horizons": H,
                      "model": "xgb_d8_lr05 seed 0", "runtime_s": round(time.time() - t0)}),

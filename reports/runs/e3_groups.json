@@ -1,0 +1,55 @@
+{
+  "calendar": [
+    "dow",
+    "dom",
+    "month",
+    "woy",
+    "is_month_end",
+    "is_payday"
+  ],
+  "holiday": [
+    "hol_national",
+    "hol_local"
+  ],
+  "promotion": [
+    "promo_rmean_28",
+    "promo_t",
+    "promo_window"
+  ],
+  "store": [
+    "store_nbr",
+    "city",
+    "state",
+    "store_type",
+    "cluster"
+  ],
+  "product": [
+    "family"
+  ],
+  "lags": [
+    "lag_0",
+    "lag_1",
+    "lag_2",
+    "lag_3",
+    "lag_4",
+    "lag_5",
+    "lag_6",
+    "rmean_7",
+    "rmean_14",
+    "rmean_28",
+    "rmean_56",
+    "rstd_28",
+    "zero_frac_28",
+    "rmax_28",
+    "sdw_lag_1",
+    "sdw_lag_2",
+    "sdw_lag_3",
+    "sdw_lag_4"
+  ],
+  "macro_traffic": [
+    "oil_o",
+    "oil_rmean_7",
+    "transactions_o",
+    "transactions_rmean_7"
+  ]
+}
