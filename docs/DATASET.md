@@ -14,7 +14,9 @@
 4. Run `python scripts/audit_data.py` — it checks columns, row counts, date ranges, nulls and SHA-256 checksums and writes `reports/data_audit.json`. Commit the audit JSON (it contains no raw data) so others can verify they hold identical files.
 
 ## Secondary: M5 Forecasting – Accuracy
-- Source: https://www.kaggle.com/competitions/m5-forecasting-accuracy/data — competition rules apply; not redistributed.
+- Source: https://www.kaggle.com/competitions/m5-forecasting-accuracy/data (Walmart data, competition organised by the University of Nicosia/MOFC). The organisers' repository `Mcompetitions/M5-methods` points to a Google Drive copy; the Kaggle copy is used here.
+- Licence (read from the competition Rules page on 2026-12-15): *"DATA ACCESS AND USE: Competition Use, Academic, Non-Commercial Use"*; Rule 7A allows non-commercial use including academic research; Rule 7B forbids redistribution to non-participants. Downloading requires joining the competition (accepting its rules). Third-party re-uploads (e.g. on Zenodo) carrying other licences are **not** used.
+- Place `calendar.csv`, `sell_prices.csv`, `sales_train_evaluation.csv` in `data/raw/m5/`; `scripts/run_m5.py` writes `reports/m5_data_audit.json` with SHA-256 checksums.
 - Reference: Makridakis, Spiliotis & Assimakopoulos (2022), *IJF* 38(4).
 
 ## Fallback: UCI Online Retail II
