@@ -330,7 +330,7 @@ v2 (reported below) uses a 3-day origin stride, so all weekdays appear. Architec
 
 Decision: {"tcn_mean_WAPE": 0.16252570699183194, "xgb_mean_WAPE": 0.12320615561550075, "mean_diff": 0.03931955137633119, "folds_tcn_worse": 4, "justified": false, "runtime_s": 934}
 
-Architecture: 4 dilated causal convolution blocks (32 channels, receptive field 31 days, 56-day input), family/store embeddings and known-future covariates, MLP head. Trained 8 epochs, seed 0, on the same weekly origins as XGBoost. **Justified under the pre-registered rule: no.** This is a statement about this architecture and budget (one configuration, 8 epochs, CPU only), not about temporal CNNs in general. With a larger tuning budget the result could differ; that budget was not spent, because the rule asked whether a modest, comparable effort beats the tree model.
+Architecture: 4 dilated causal convolution blocks (32 channels, receptive field 31 days, 56-day input), family/store embeddings and known-future covariates, MLP head. Trained 8 epochs, seed 0, on the same weekly origins as XGBoost. **Justified under the rule fixed in advance: no.** This is a statement about this architecture and budget (one configuration, 8 epochs, CPU only), not about temporal CNNs in general. With a larger tuning budget the result could differ; that budget was not spent, because the rule asked whether a modest, comparable effort beats the tree model.
 
 ## Status of remaining Project 1 items
 - **M5 replication: blocked.** It needs the M5 data files, which must be downloaded by a signed-in Kaggle user. Not started; no M5 numbers exist.

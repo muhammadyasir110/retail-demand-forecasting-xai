@@ -35,7 +35,7 @@ python scripts/quantile_shap_ablation.py all       # E3 ablation, E4 quantiles, 
 python scripts/run_ets.py                          # ETS baseline
 python scripts/e7_refits.py && python scripts/e7_analysis.py   # E7 robustness
 python scripts/conformal.py                        # conformal calibration study
-python scripts/run_tcn.py                          # Temporal CNN (pre-registered decision rule)
+python scripts/run_tcn.py                          # Temporal CNN (decision rule fixed in advance)
 python scripts/export_forecasts_for_inventory.py   # input for the inventory project
 python scripts/make_report_v03.py                  # regenerate reports/RESULTS.md
 streamlit run app/streamlit_app.py
