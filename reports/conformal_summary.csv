@@ -1,0 +1,8 @@
+method,coverage,mean_width,median_width,interval_score
+cqr_expanding,0.864,202.1389,32.0676,304.162
+cqr_log_mondrian_q10zero,0.7985,169.564,29.5536,306.4264
+cqr_prev,0.864,202.1389,32.0676,304.162
+cqr_prev_class,0.8261,200.4336,30.2172,303.9591
+cqr_prev_horizon,0.8655,202.2078,32.158,304.1906
+cqr_scaled_prev,0.864,202.1389,32.0676,304.162
+uncalibrated,0.864,202.1389,32.0676,304.162

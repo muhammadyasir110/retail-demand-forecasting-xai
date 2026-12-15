@@ -18,7 +18,7 @@ import pandas as pd  # noqa: E402
 
 from rdf.baselines import BASELINES  # noqa: E402
 from rdf.data import load_panel  # noqa: E402
-from rdf.evaluate import join_actuals, score, score_by  # noqa: E402
+from rdf.evaluate import join_actuals, score_by  # noqa: E402
 from rdf.validation import final_test_window, rolling_origin_folds  # noqa: E402
 
 H, N_FOLDS = 16, 4

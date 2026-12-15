@@ -12,7 +12,6 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 import mlflow  # noqa: E402
-import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
 
 from rdf.demand_class import adi_cv2, classify  # noqa: E402
@@ -57,7 +56,6 @@ allf = pd.concat([ml, base[ml.columns]], ignore_index=True)
 allf.to_parquet(ROOT / "data/processed/e2_forecasts.parquet", index=False)
 
 # segments: demand class from the 365 days before the first fold origin (past-only)
-Y = pd.read_parquet(ROOT / "data/processed/supervised_dev.parquet", columns=["series_id"]).series_id.unique()
 panel_hist = D[(D.horizon == 1)][["series_id", "origin", "lag_0"]]
 hist = panel_hist[(panel_hist.origin <= folds[0].train_end) & (panel_hist.origin > folds[0].train_end - pd.Timedelta(days=365))]
 cls = hist.groupby("series_id")["lag_0"].apply(lambda s: classify(*adi_cv2(s.to_numpy()))).rename("demand_class")

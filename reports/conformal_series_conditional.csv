@@ -1,0 +1,8 @@
+method,share_series_cov_below_0.6,share_series_cov_above_0.95
+cqr_expanding,0.0056,0.1599
+cqr_log_mondrian_q10zero,0.0471,0.0466
+cqr_prev,0.0056,0.1599
+cqr_prev_class,0.0432,0.1498
+cqr_prev_horizon,0.0056,0.1639
+cqr_scaled_prev,0.0056,0.1599
+uncalibrated,0.0056,0.1599

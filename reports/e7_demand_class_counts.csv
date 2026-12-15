@@ -1,0 +1,14 @@
+demand_class,history_bucket,n_series
+erratic,1-2y,18
+erratic,>2y,256
+insufficient,1-2y,2
+insufficient,>2y,9
+insufficient,never_sold,53
+intermittent,1-2y,18
+intermittent,<1y,57
+intermittent,>2y,159
+lumpy,1-2y,14
+lumpy,<1y,17
+lumpy,>2y,81
+smooth,1-2y,70
+smooth,>2y,1027

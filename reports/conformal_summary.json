@@ -1,0 +1,12 @@
+{
+  "alpha": 0.2,
+  "evaluated_folds": [
+    2,
+    3,
+    4
+  ],
+  "calibration": "temporal (earlier folds only)",
+  "guarantee": "none under temporal dependence; empirical coverage only",
+  "final_test_used": false,
+  "share_cells_zero_sales": 0.14469930789375235
+}

@@ -1,0 +1,6 @@
+{
+  "window_days": 364,
+  "seasonal_periods": 7,
+  "transform": "log1p",
+  "runtime_s": 399
+}
