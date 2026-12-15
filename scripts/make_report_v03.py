@@ -31,7 +31,7 @@ seeds = pd.read_csv(R / "e7_seeds.csv")
 e2x = pd.read_csv(R / "e2_per_fold.csv").query("model == 'xgboost'")[["fold", "WAPE"]].assign(seed=0)
 allseeds = pd.concat([e2x, seeds[["fold", "WAPE", "seed"]]])
 seed_tbl = allseeds.pivot(index="fold", columns="seed", values="WAPE")
-seed_tbl["range"] = seed_tbl.max(1) - seed_tbl.min(1)
+seed_tbl["range"] = seed_tbl.max(axis=1) - seed_tbl.min(axis=1)
 stress = pd.read_csv(R / "e7_stress_folds.csv")[["stress_fold", "origin", "model", "WAPE", "RMSLE", "MAE"]]
 boot = pd.read_csv(R / "e7_bootstrap_ci.csv")
 bh = pd.read_csv(R / "e7_bootstrap_by_horizon.csv")
@@ -163,7 +163,7 @@ v2 (reported below) uses a 3-day origin stride, so all weekdays appear. Architec
 
 Decision: {json.dumps(tdec)}
 
-Architecture: 4 dilated causal convolution blocks (32 channels, receptive field 31 days, 56-day input), family/store embeddings and known-future covariates, MLP head. Trained 8 epochs, seed 0, on the same weekly origins as XGBoost. **Justified under the pre-registered rule: {'yes' if tdec['justified'] else 'no'}.**
+Architecture: 4 dilated causal convolution blocks (32 channels, receptive field 31 days, 56-day input), family/store embeddings and known-future covariates, MLP head. Trained 8 epochs, seed 0, on the same weekly origins as XGBoost. **Justified under the pre-registered rule: {'yes' if tdec['justified'] else 'no'}.** This is a statement about this architecture and budget (one configuration, 8 epochs, CPU only), not about temporal CNNs in general. With a larger tuning budget the result could differ; that budget was not spent, because the rule asked whether a modest, comparable effort beats the tree model.
 
 ## Status of remaining Project 1 items
 - **M5 replication: blocked.** It needs the M5 data files, which must be downloaded by a signed-in Kaggle user. Not started; no M5 numbers exist.

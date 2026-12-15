@@ -110,3 +110,229 @@ Test-window WAPE is higher than on the development folds for every model except 
 
 ## Limitations
 Sales are censored demand; store × family aggregation hides item intermittency; one retailer and country (M5 replication pending); the earthquake-period robustness (E7) and a statistical (ETS) baseline remain to be run; 2-CPU compute limited the ablation to two folds.
+
+
+---
+
+# v0.3 additions (2026-12-15)
+
+All v0.3 experiments use development folds or periods before the final-test window. The locked final test was **not** re-run. Protocol changes were logged in `docs/RESEARCH_DESIGN.md` before the runs (including the Temporal CNN decision rule).
+
+## Correction: demand-class labels (audit issue 1)
+The v0.2 segment tables assigned demand classes from weekly-sampled values. Classes were recomputed from the full daily history in the 365 days before the first fold origin (per-series labels are kept in the unpublished `data/processed/e7_demand_classes_daily.csv`; counts are in `reports/e7_demand_class_counts.csv`). Point forecasts are unchanged; only the grouping changed. Cells per class (XGBoost rows), old vs new labels:
+
+| demand_class   |   cells_weekly_label |   cells_daily_label |
+|:---------------|---------------------:|--------------------:|
+| erratic        |                11008 |               17536 |
+| insufficient   |                 4800 |                4160 |
+| intermittent   |                14144 |               14976 |
+| lumpy          |                 4800 |                7168 |
+| smooth         |                79296 |               70208 |
+
+The v0.2 per-class table above is kept for traceability. **Use the corrected table in E7 below.**
+
+## ETS baseline (same 4 folds, per series, log1p, 364-day window, m = 7)
+
+| model    |   ('WAPE', 'mean') |   ('WAPE', 'std') |   ('RMSLE', 'mean') |   ('RMSLE', 'std') |   ('MAE', 'mean') |   ('MAE', 'std') |   ('RMSE', 'mean') |   ('RMSE', 'std') |
+|:---------|-------------------:|------------------:|--------------------:|-------------------:|------------------:|-----------------:|-------------------:|------------------:|
+| ets_AAdA |             0.1669 |            0.0188 |              0.4062 |             0.009  |           81.1701 |          13.2155 |            334.01  |           78.8063 |
+| ets_ANA  |             0.1642 |            0.0209 |              0.4056 |             0.0087 |           79.9175 |          14.1641 |            336.813 |           78.8548 |
+
+Fit status (out of 1,782 series × 4 folds per model): ets_AAdA all_zero: 259; ets_AAdA converged: 6869; ets_ANA all_zero: 259; ets_ANA converged: 6869.
+
+Reference (E1/E2, same folds):
+
+| model             |   ('WAPE', 'mean') |   ('WAPE', 'std') |   ('RMSLE', 'mean') |   ('RMSLE', 'std') |   ('MAE', 'mean') |   ('MAE', 'std') |   ('RMSE', 'mean') |   ('RMSE', 'std') |
+|:------------------|-------------------:|------------------:|--------------------:|-------------------:|------------------:|-----------------:|-------------------:|------------------:|
+| moving_average_28 |             0.2387 |            0.0119 |              0.4829 |             0.0285 |          115.557  |           6.0652 |            415.106 |           43.9957 |
+| random_forest     |             0.1296 |            0.0089 |              0.3955 |             0.0078 |           62.8744 |           6.9949 |            261.038 |           58.644  |
+| ridge             |             0.1713 |            0.0121 |              0.4214 |             0.0038 |           83.2057 |           9.9378 |            344.257 |           47.8905 |
+| seasonal_ma_4w    |             0.1432 |            0.0099 |              0.4517 |             0.0302 |           69.4191 |           6.7066 |            264.938 |           37.1951 |
+| seasonal_naive_7  |             0.1625 |            0.0165 |              0.523  |             0.005  |           78.7831 |          10.0471 |            311.158 |           41.1207 |
+| xgboost           |             0.1232 |            0.0074 |              0.3853 |             0.0082 |           59.7315 |           5.4731 |            240.553 |           25.2277 |
+
+**Reading.** ETS beats seasonal MA on RMSLE but loses on WAPE: fitting in log1p space shrinks forecasts for high-volume series, which dominate WAPE. It is a useful log-scale benchmark, but it is not the strongest volume-weighted baseline here. The damped-trend variant does not help.
+
+## E7 — Robustness
+
+### Seed sensitivity (XGBoost, selected config, seeds 0–2, WAPE per fold)
+
+|   fold |      0 |      1 |      2 |   range |
+|-------:|-------:|-------:|-------:|--------:|
+|      1 | 0.1293 | 0.1313 | 0.1275 |  0.0038 |
+|      2 | 0.1224 | 0.1261 | 0.1239 |  0.0037 |
+|      3 | 0.1130 | 0.1127 | 0.1156 |  0.0029 |
+|      4 | 0.1281 | 0.1296 | 0.1294 |  0.0015 |
+
+### Paired comparisons with series-level bootstrap 95% CIs (2,000 resamples; development folds pooled unless stated)
+
+| model_a       | model_b        |     fold | segment      |   dWAPE |   ci95_lo |   ci95_hi |   n_series |
+|:--------------|:---------------|---------:|:-------------|--------:|----------:|----------:|-----------:|
+| xgboost       | seasonal_ma_4w | nan      | nan          | -0.0200 |   -0.0233 |   -0.0168 |       1782 |
+| xgboost       | random_forest  | nan      | nan          | -0.0065 |   -0.0089 |   -0.0043 |       1782 |
+| random_forest | seasonal_ma_4w | nan      | nan          | -0.0135 |   -0.0168 |   -0.0101 |       1782 |
+| xgboost       | ets_ANA        | nan      | nan          | -0.0417 |   -0.0451 |   -0.0384 |       1782 |
+| ets_ANA       | seasonal_ma_4w | nan      | nan          |  0.0217 |    0.0180 |    0.0255 |       1782 |
+| xgboost       | seasonal_ma_4w |   1.0000 | nan          | -0.0247 |   -0.0290 |   -0.0206 |       1782 |
+| xgboost       | seasonal_ma_4w |   2.0000 | nan          | -0.0267 |   -0.0332 |   -0.0208 |       1782 |
+| xgboost       | seasonal_ma_4w |   3.0000 | nan          | -0.0215 |   -0.0262 |   -0.0170 |       1782 |
+| xgboost       | seasonal_ma_4w |   4.0000 | nan          | -0.0071 |   -0.0126 |   -0.0018 |       1782 |
+| xgboost       | seasonal_ma_4w | nan      | erratic      | -0.0443 |   -0.0715 |   -0.0178 |        274 |
+| xgboost       | seasonal_ma_4w | nan      | insufficient |  1.4436 |  nan      |  nan      |         65 |
+| xgboost       | seasonal_ma_4w | nan      | intermittent | -0.0006 |   -0.0098 |    0.0102 |        234 |
+| xgboost       | seasonal_ma_4w | nan      | lumpy        | -0.2099 |   -0.3821 |   -0.1301 |        112 |
+| xgboost       | seasonal_ma_4w | nan      | smooth       | -0.0200 |   -0.0234 |   -0.0169 |       1097 |
+
+The bootstrap resamples whole series, so within-series dependence across days and horizons is preserved. Cross-series correlation on the same dates (shared shocks) is not, so the intervals are approximate and may be too narrow. For the "insufficient" segment the CI is undefined: many resamples contain only zero actuals, so WAPE is not defined. No formal significance test is claimed.
+
+![paired](figures/e7_paired_diff_by_horizon.png)
+
+### Segments (corrected daily-history labels; WAPE)
+
+By demand class:
+
+| demand_class   |   ets_AAdA |   ets_ANA |   moving_average_28 |   random_forest |   ridge |   seasonal_ma_4w |   seasonal_naive_7 |   xgboost |
+|:---------------|-----------:|----------:|--------------------:|----------------:|--------:|-----------------:|-------------------:|----------:|
+| erratic        |     0.2927 |    0.2901 |              0.4312 |          0.2788 |  0.3282 |           0.3198 |             0.3924 |    0.2754 |
+| insufficient   |     1.3652 |    1.3634 |              1.1905 |          2.8821 | 21.6513 |           1.0833 |             2.0000 |    2.5270 |
+| intermittent   |     0.2255 |    0.2250 |              0.2316 |          0.1183 |  0.1970 |           0.1264 |             0.1458 |    0.1258 |
+| lumpy          |     0.5204 |    0.5198 |              0.6749 |          0.4717 |  0.5224 |           0.6702 |             0.6167 |    0.4603 |
+| smooth         |     0.1617 |    0.1590 |              0.2334 |          0.1261 |  0.1664 |           0.1390 |             0.1569 |    0.1190 |
+
+By history length before the first fold:
+
+| history_bucket   |   ets_AAdA |   ets_ANA |   moving_average_28 |   random_forest |    ridge |   seasonal_ma_4w |   seasonal_naive_7 |   xgboost |
+|:-----------------|-----------:|----------:|--------------------:|----------------:|---------:|-----------------:|-------------------:|----------:|
+| 1-2y             |     0.1739 |    0.1721 |              0.2501 |          0.1399 |   0.1692 |           0.1554 |             0.1769 |    0.1349 |
+| <1y              |     0.2393 |    0.2388 |              0.2193 |          0.1133 |   0.2063 |           0.1174 |             0.1332 |    0.1162 |
+| >2y              |     0.1653 |    0.1626 |              0.2386 |          0.1298 |   0.1709 |           0.1435 |             0.1628 |    0.1230 |
+| never_sold       |   nan      |  nan      |            nan      |        nan      | nan      |         nan      |           nan      |  nan      |
+
+By promotion status of the target cell:
+
+| promo_cell   |   ets_AAdA |   ets_ANA |   moving_average_28 |   random_forest |   ridge |   seasonal_ma_4w |   seasonal_naive_7 |   xgboost |
+|:-------------|-----------:|----------:|--------------------:|----------------:|--------:|-----------------:|-------------------:|----------:|
+| no_promotion |     0.1743 |    0.1738 |              0.2567 |          0.1773 |  0.1822 |           0.1588 |             0.1796 |    0.1469 |
+| on_promotion |     0.1670 |    0.1642 |              0.2369 |          0.1256 |  0.1708 |           0.1419 |             0.1611 |    0.1212 |
+
+### Stress folds outside the main backtest (chosen before seeing results)
+
+| stress_fold   | origin     | model             |   WAPE |   RMSLE |      MAE |
+|:--------------|:-----------|:------------------|-------:|--------:|---------:|
+| quake         | 2016-04-15 | moving_average_28 | 0.3386 |  0.6449 | 181.2001 |
+| quake         | 2016-04-15 | seasonal_ma_4w    | 0.2527 |  0.5407 | 135.2617 |
+| quake         | 2016-04-15 | seasonal_naive_7  | 0.2642 |  0.6044 | 141.4062 |
+| quake         | 2016-04-15 | xgboost           | 0.2897 |  0.5164 | 155.0199 |
+| holiday       | 2016-12-15 | moving_average_28 | 0.3249 |  1.2405 | 184.6079 |
+| holiday       | 2016-12-15 | seasonal_ma_4w    | 0.3500 |  1.2948 | 198.8275 |
+| holiday       | 2016-12-15 | seasonal_naive_7  | 0.3573 |  1.3119 | 203.0022 |
+| holiday       | 2016-12-15 | xgboost           | 0.2284 |  0.5220 | 129.7435 |
+
+## Conformal calibration of the 80% intervals (development folds 2–4; calibration on earlier folds)
+
+| method                   |   coverage |   mean_width |   median_width |   interval_score |
+|:-------------------------|-----------:|-------------:|---------------:|-----------------:|
+| cqr_expanding            |     0.8640 |     202.1389 |        32.0676 |         304.1620 |
+| cqr_log_mondrian_q10zero |     0.7985 |     169.5640 |        29.5536 |         306.4264 |
+| cqr_prev                 |     0.8640 |     202.1389 |        32.0676 |         304.1620 |
+| cqr_prev_class           |     0.8261 |     200.4336 |        30.2172 |         303.9591 |
+| cqr_prev_horizon         |     0.8655 |     202.2078 |        32.1580 |         304.1906 |
+| cqr_scaled_prev          |     0.8640 |     202.1389 |        32.0676 |         304.1620 |
+| uncalibrated             |     0.8640 |     202.1389 |        32.0676 |         304.1620 |
+
+Per fold:
+
+|                                 |   coverage |   mean_width |   interval_score |
+|:--------------------------------|-----------:|-------------:|-----------------:|
+| ('cqr_expanding', 2)            |     0.8570 |     197.9013 |         287.0738 |
+| ('cqr_expanding', 3)            |     0.8784 |     214.3963 |         297.7087 |
+| ('cqr_expanding', 4)            |     0.8565 |     194.1192 |         327.7034 |
+| ('cqr_log_mondrian_q10zero', 2) |     0.7956 |     173.8861 |         285.6893 |
+| ('cqr_log_mondrian_q10zero', 3) |     0.8185 |     186.7839 |         290.3348 |
+| ('cqr_log_mondrian_q10zero', 4) |     0.7814 |     148.0219 |         343.2550 |
+| ('cqr_prev', 2)                 |     0.8570 |     197.9013 |         287.0738 |
+| ('cqr_prev', 3)                 |     0.8784 |     214.3963 |         297.7087 |
+| ('cqr_prev', 4)                 |     0.8565 |     194.1192 |         327.7034 |
+| ('cqr_prev_class', 2)           |     0.8260 |     196.4634 |         286.8932 |
+| ('cqr_prev_class', 3)           |     0.8487 |     212.9818 |         297.3633 |
+| ('cqr_prev_class', 4)           |     0.8036 |     191.8556 |         327.6209 |
+| ('cqr_prev_horizon', 2)         |     0.8588 |     197.9500 |         287.0893 |
+| ('cqr_prev_horizon', 3)         |     0.8811 |     214.5544 |         297.7789 |
+| ('cqr_prev_horizon', 4)         |     0.8565 |     194.1192 |         327.7034 |
+| ('cqr_scaled_prev', 2)          |     0.8570 |     197.9013 |         287.0738 |
+| ('cqr_scaled_prev', 3)          |     0.8784 |     214.3963 |         297.7087 |
+| ('cqr_scaled_prev', 4)          |     0.8565 |     194.1192 |         327.7034 |
+| ('uncalibrated', 2)             |     0.8570 |     197.9013 |         287.0738 |
+| ('uncalibrated', 3)             |     0.8784 |     214.3963 |         297.7087 |
+| ('uncalibrated', 4)             |     0.8565 |     194.1192 |         327.7034 |
+
+Coverage by demand class:
+
+| demand_class   |   cqr_expanding |   cqr_log_mondrian_q10zero |   cqr_prev |   cqr_prev_class |   cqr_prev_horizon |   cqr_scaled_prev |   uncalibrated |
+|:---------------|----------------:|---------------------------:|-----------:|-----------------:|-------------------:|------------------:|---------------:|
+| erratic        |          0.8216 |                     0.7948 |     0.8216 |           0.8034 |             0.8241 |            0.8216 |         0.8216 |
+| insufficient   |          0.9990 |                     0.4173 |     0.9990 |           0.9990 |             0.9990 |            0.9990 |         0.9990 |
+| intermittent   |          0.9045 |                     0.8484 |     0.9045 |           0.9045 |             0.9070 |            0.9045 |         0.9045 |
+| lumpy          |          0.8962 |                     0.8622 |     0.8962 |           0.8962 |             0.8992 |            0.8962 |         0.8962 |
+| smooth         |          0.8546 |                     0.8049 |     0.8546 |           0.7976 |             0.8556 |            0.8546 |         0.8546 |
+
+Share of series with low or high coverage over their own cells:
+
+| method                   |   share_series_cov_below_0.6 |   share_series_cov_above_0.95 |
+|:-------------------------|-----------------------------:|------------------------------:|
+| cqr_expanding            |                       0.0056 |                        0.1599 |
+| cqr_log_mondrian_q10zero |                       0.0471 |                        0.0466 |
+| cqr_prev                 |                       0.0056 |                        0.1599 |
+| cqr_prev_class           |                       0.0432 |                        0.1498 |
+| cqr_prev_horizon         |                       0.0056 |                        0.1639 |
+| cqr_scaled_prev          |                       0.0056 |                        0.1599 |
+| uncalibrated             |                       0.0056 |                        0.1599 |
+
+Diagnostic only (conditions on the outcome, so it cannot be used for calibration): coverage when y = 0 vs y > 0.
+
+| y_is_zero        |   cqr_expanding |   cqr_log_mondrian_q10zero |   cqr_prev |   cqr_prev_class |   cqr_prev_horizon |   cqr_scaled_prev |   uncalibrated |
+|:-----------------|----------------:|---------------------------:|-----------:|-----------------:|-------------------:|------------------:|---------------:|
+| y=0 (diagnostic) |          0.9207 |                     0.7547 |     0.9207 |           0.9041 |             0.9241 |            0.9207 |         0.9207 |
+| y>0 (diagnostic) |          0.8544 |                     0.8059 |     0.8544 |           0.8129 |             0.8555 |            0.8544 |         0.8544 |
+
+![conformal](figures/conformal.png)
+
+**Findings.**
+- Standard (absolute-scale) CQR, horizon-wise, expanding and scaled variants leave the intervals essentially unchanged. About 14% of evaluation cells have zero sales, and for most of them the lower quantile is 0. The conformity score then has a point mass exactly at 0, and the calibration quantile lands on it, so the correction is zero.
+- A Mondrian split on a quantity known at prediction time (whether q10 = 0), with log1p-scale scores, brings marginal coverage to the nominal level with narrower intervals. However, the mean interval score does not improve, fold 4 under-covers, and conditional coverage collapses for the 'insufficient' segment.
+- Marginal calibration was achieved; conditional calibration was not.
+
+**Caveats.**
+- Split-conformal guarantees need exchangeable calibration and test scores. Successive 16-day blocks of a sales panel are not exchangeable (Barber et al., 2023), so every coverage figure here is empirical.
+- Adaptive conformal inference (Gibbs & Candès, 2021) needs many sequential calibration steps; with 3 evaluation folds it was not attempted.
+- Marginal coverage of daily intervals does **not** imply any fill rate or cycle service level. That link is examined in the inventory project.
+- Conformal intervals were not evaluated on the final test: its quantiles were not stored, and the locked script is not re-run.
+
+## Temporal CNN (decision rule fixed in advance)
+
+**Implementation flaw found and fixed (logged in the design change log).** The first run (v1) built training windows at a 7-day stride from a Saturday, so every training origin was a Saturday, while the fold origins are Saturday, Monday, Wednesday and Friday. v1 errors track the origin weekday rather than model capacity:
+
+|   fold |   WAPE |   RMSLE |   xgboost_WAPE |
+|-------:|-------:|--------:|---------------:|
+| 1.0000 | 0.1523 |  0.4057 |         0.1293 |
+| 2.0000 | 0.5056 |  0.8836 |         0.1224 |
+| 3.0000 | 0.5468 |  1.1023 |         0.1130 |
+| 4.0000 | 0.2577 |  0.4864 |         0.1281 |
+
+v2 (reported below) uses a 3-day origin stride, so all weekdays appear. Architecture, epochs, seed, budget and the decision rule are unchanged.
+
+|   fold |   WAPE |   RMSLE |     MAE |     RMSE |   n_train_windows |   best_epoch |   xgboost_WAPE |
+|-------:|-------:|--------:|--------:|---------:|------------------:|-------------:|---------------:|
+| 1.0000 | 0.1451 |  0.4019 | 74.6966 | 277.1468 |       383130.0000 |       8.0000 |         0.1293 |
+| 2.0000 | 0.1885 |  0.4028 | 86.0074 | 314.1549 |       392040.0000 |       7.0000 |         0.1224 |
+| 3.0000 | 0.1776 |  0.4020 | 86.1179 | 335.7242 |       402732.0000 |       6.0000 |         0.1130 |
+| 4.0000 | 0.1389 |  0.4020 | 66.9174 | 237.1418 |       411642.0000 |       8.0000 |         0.1281 |
+
+Decision: {"tcn_mean_WAPE": 0.16252570699183194, "xgb_mean_WAPE": 0.12320615561550075, "mean_diff": 0.03931955137633119, "folds_tcn_worse": 4, "justified": false, "runtime_s": 934}
+
+Architecture: 4 dilated causal convolution blocks (32 channels, receptive field 31 days, 56-day input), family/store embeddings and known-future covariates, MLP head. Trained 8 epochs, seed 0, on the same weekly origins as XGBoost. **Justified under the pre-registered rule: no.** This is a statement about this architecture and budget (one configuration, 8 epochs, CPU only), not about temporal CNNs in general. With a larger tuning budget the result could differ; that budget was not spent, because the rule asked whether a modest, comparable effort beats the tree model.
+
+## Status of remaining Project 1 items
+- **M5 replication: blocked.** It needs the M5 data files, which must be downloaded by a signed-in Kaggle user. Not started; no M5 numbers exist.
+- **Conformal on the final test:** not done, by design (see above).
+- **ACI / weighted conformal:** not attempted (too few sequential calibration blocks).

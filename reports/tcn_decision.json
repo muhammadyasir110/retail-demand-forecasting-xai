@@ -1,0 +1,8 @@
+{
+  "tcn_mean_WAPE": 0.16252570699183194,
+  "xgb_mean_WAPE": 0.12320615561550075,
+  "mean_diff": 0.03931955137633119,
+  "folds_tcn_worse": 4,
+  "justified": false,
+  "runtime_s": 934
+}
