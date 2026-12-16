@@ -2,7 +2,7 @@
 
 Research code for forecasting daily unit sales of 1,782 store × product-family series (Corporación Favorita, Ecuador) 1–16 days ahead. It covers leakage-checked rolling-origin evaluation, a single untouched final test, quantile uncertainty with a conformal-calibration study, SHAP explanations, robustness analysis and an evidence-based decision on a Temporal CNN.
 
-**Status (v0.3):** see [CHANGELOG.md](CHANGELOG.md). All results and their caveats are in [reports/RESULTS.md](reports/RESULTS.md), generated from experiment outputs by `scripts/make_report_v03.py`. This README contains no hand-typed results. The companion project [inventory-risk-optimization](../inventory-risk-optimization) uses these forecasts for simulated replenishment decisions.
+**Status (v0.5.0, 2026-12-16):** every headline claim with its evidence class (verified, simulated, preliminary, pending, withdrawn) is in [docs/CLAIMS.md](docs/CLAIMS.md); completion gates are in [docs/COMPLETION_GATES.md](docs/COMPLETION_GATES.md). **Independent validation is pending**; the external reproduction package is [validation/REPRODUCE.md](validation/REPRODUCE.md). The M5 benchmark is implemented but **not run** (data access pending). Changes: [CHANGELOG.md](CHANGELOG.md). All results and their caveats are in [reports/RESULTS.md](reports/RESULTS.md), generated from experiment outputs by `scripts/make_report_v03.py`. This README contains no hand-typed results. The companion project [inventory-risk-optimization](https://github.com/muhammadyasir110/inventory-risk-optimization) uses these forecasts for simulated replenishment decisions.
 
 ## Research questions
 RQ1 accuracy vs horizon; RQ2 feature-group contribution; RQ3 calibrated uncertainty; RQ4 stability of explanations; RQ5 heterogeneity across demand patterns. Details: [docs/RESEARCH_DESIGN.md](docs/RESEARCH_DESIGN.md), which includes a dated change log of every protocol decision.
@@ -18,7 +18,7 @@ Kaggle *Store Sales – Time Series Forecasting* (Favorita). Academic, non-comme
 | Models | Ridge, Random Forest, XGBoost (global, direct multi-horizon, log1p target), Temporal CNN (dilated causal convolutions) |
 | Uncertainty | XGBoost quantile regression; split-conformal (CQR) variants calibrated on earlier folds |
 | Explanations | TreeSHAP (global, local, fold stability); grouped feature ablation |
-| Robustness | seeds, pre-specified stress periods (2016 earthquake, Christmas), segments, series-bootstrap CIs |
+| Robustness | seeds, pre-specified stress periods (2016 earthquake, Christmas), segments, dependence-aware (store × family × date) bootstrap CIs; series-bootstrap CIs kept for comparison |
 | Tracking | MLflow (local SQLite `mlflow.db`, not committed), JSON run records in `reports/runs/` |
 
 ## Reproduce
@@ -34,10 +34,13 @@ python scripts/tune.py && python scripts/train_backtest.py      # tuning (folds 
 python scripts/quantile_shap_ablation.py all       # E3 ablation, E4 quantiles, E5 SHAP
 python scripts/run_ets.py                          # ETS baseline
 python scripts/e7_refits.py && python scripts/e7_analysis.py   # E7 robustness
+python scripts/e8_dependence_bootstrap.py           # E8 dependence-aware intervals (v0.5)
 python scripts/conformal.py                        # conformal calibration study
 python scripts/run_tcn.py                          # Temporal CNN (decision rule fixed in advance)
 python scripts/export_forecasts_for_inventory.py   # input for the inventory project
 python scripts/make_report_v03.py                  # regenerate reports/RESULTS.md
+python validation/recompute_headlines.py           # author-side reproduction checks
+python scripts/run_m5.py --level store_dept        # M5 benchmark, after placing M5 files in data/raw/m5/
 streamlit run app/streamlit_app.py
 ```
 `scripts/evaluate_final.py` was run once (2026-12-15). Re-running it is blocked by a lock file by design. On 2 CPU cores the full pipeline takes several hours. Seeds are fixed (0 unless stated).

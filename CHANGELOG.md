@@ -1,5 +1,25 @@
 # Changelog
 
+## v0.5.0 — 2026-12-16
+v0.4 was never released separately; its changes (below the v0.5 entries) ship in this release.
+### Changed (correction)
+- **Dependence-aware intervals (E8).** The E7 series bootstrap ignored correlation within stores, within families and on shared dates. `rdf.stats.paired_wape_multiway_bootstrap` resamples crossed store, family and date clusters; `scripts/e8_dependence_bootstrap.py` re-scores the unchanged forecasts. XGBoost vs the seasonal MA (pooled development and final test), vs ETS and vs Random Forest remain clearly better. Withdrawn as inferential claims: single-fold differences, XGBoost better on erratic series, Random Forest better than the seasonal MA, ETS worse than the seasonal MA (point estimates unchanged). See `docs/CLAIMS.md`.
+### Added
+- `docs/CLAIMS.md` (claims register with evidence classes); E8 checks in `validation/recompute_headlines.py`; test for the multi-way bootstrap.
+### Git
+- Commits before v0.5.0 carry the author e-mail `muhammadyasir110@users.noreply.github.com`. From v0.5.0 the owner's established author identity is used. Existing history, including the unpushed commit `e0661b7`, was not rewritten (an amend of `e0661b7` was considered and not carried out).
+
+## v0.4.0 — not released separately (included in v0.5.0)
+### Added
+- M5 secondary-benchmark pipeline (`rdf/m5.py`, `scripts/run_m5.py`, `tests/test_m5.py`), with the protocol fixed before data access. **Not run on real data.**
+- `validation/`: `recompute_headlines.py` (95 author-side checks via a separate code path), `REPRODUCE.md` (external reviewer procedure), `MANIFEST_reports.json`.
+- `docs/COMPLETION_GATES.md`.
+- Edge-case and isolation tests (`tests/test_edge_cases.py`), including a static check that only `evaluate_final.py` uses final-test dates as values.
+
+### Fixed
+- `scripts/run_m5.py`: RMSSE was grouped without the model key (found in a synthetic smoke run, before any real data).
+- Report: the v0.2 E6 segment section is marked superseded; its failure-case readings are re-checked against corrected labels by code.
+
 ## v0.3.0 — 2026-12-15
 ### Added
 - Baseline audit (`docs/AUDIT_2026-12-15.md`) and checkpoint tag `v0.2-baseline`.

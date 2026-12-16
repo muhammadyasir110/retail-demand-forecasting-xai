@@ -34,6 +34,13 @@ seed_tbl = allseeds.pivot(index="fold", columns="seed", values="WAPE")
 seed_tbl["range"] = seed_tbl.max(axis=1) - seed_tbl.min(axis=1)
 stress = pd.read_csv(R / "e7_stress_folds.csv")[["stress_fold", "origin", "model", "WAPE", "RMSLE", "MAE"]]
 boot = pd.read_csv(R / "e7_bootstrap_ci.csv")
+e8 = pd.read_csv(R / "e8_dependence_bootstrap.csv")
+e8w = e8.pivot_table(index=["subset", "model_a", "model_b", "dWAPE"], columns="scheme",
+                     values=["ci95_lo", "ci95_hi"], sort=False)
+e8w.columns = [f"{sch}_{b.replace('ci95_', '')}" for b, sch in e8w.columns]
+e8w = e8w[[f"{sch}_{b}" for sch in ("series", "store_family", "store_family_date") for b in ("lo", "hi")]].reset_index()
+e8p = e8[e8.scheme == "store_family_date"].copy()
+e8p["excludes_zero"] = (e8p.ci95_hi < 0) | (e8p.ci95_lo > 0)
 bh = pd.read_csv(R / "e7_bootstrap_by_horizon.csv")
 seg = {s: pd.read_csv(R / f"e7_by_{s}.csv").pivot(index=s, columns="model", values="WAPE") for s in ("demand_class", "history_bucket", "promo_cell")}
 fixc = pd.read_csv(R / "e7_label_fix_counts.csv", index_col=0)
@@ -96,9 +103,21 @@ Reference (E1/E2, same folds):
 
 {md(pd.concat([pooled, perfold, perseg])[['model_a', 'model_b', 'fold', 'segment', 'dWAPE', 'ci95_lo', 'ci95_hi', 'n_series']])}
 
-The bootstrap resamples whole series, so within-series dependence across days and horizons is preserved. Cross-series correlation on the same dates (shared shocks) is not, so the intervals are approximate and may be too narrow. For the "insufficient" segment the CI is undefined: many resamples contain only zero actuals, so WAPE is not defined. No formal significance test is claimed.
+The bootstrap resamples whole series, so within-series dependence across days and horizons is preserved. Cross-series correlation on the same dates (shared shocks) is not, so these intervals are too narrow; E8 below supersedes them for inference. For the "insufficient" segment the CI is undefined: many resamples contain only zero actuals, so WAPE is not defined. No formal significance test is claimed.
 
 ![paired](figures/e7_paired_diff_by_horizon.png)
+
+### E8 (v0.5): dependence-aware intervals — correction to the intervals above
+
+The series are store × family aggregates and share forecast dates, so errors are correlated within stores, within families and on the same dates. E8 re-scores the unchanged forecasts with crossed store, family and date clusters (product-weight "pigeonhole" bootstrap, Owen 2007; 2,000 resamples; `rdf.stats.paired_wape_multiway_bootstrap`). This scheme tends to be conservative. The final-test rows only quantify the uncertainty of the locked v0.2 predictions; no decision uses them.
+
+{md(e8w.round(4))}
+
+Primary (store × family × date) interval excludes zero:
+
+{md(e8p[["subset", "model_a", "model_b", "dWAPE", "ci95_lo", "ci95_hi", "share_boot_a_better", "excludes_zero"]].round(4))}
+
+Reading: XGBoost beats the seasonal 4-week moving average pooled over the development folds and on the final test, and beats ETS(A,N,A) and Random Forest pooled, under every scheme. The following series-bootstrap readings above do **not** survive the dependence-aware intervals and are withdrawn as statistical claims: the single-fold differences (folds 1, 2 and 4 include zero; fold 4 is a near tie), XGBoost better on the erratic class, Random Forest better than the seasonal MA, and ETS(A,N,A) worse than the seasonal MA. Their point estimates are unchanged.
 
 ### Segments (corrected daily-history labels; WAPE)
 

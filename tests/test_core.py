@@ -132,7 +132,7 @@ def test_features_no_future_dependence():
 
 
 def test_same_dow_lag_is_correct_weekday_and_past():
-    S, T = 1, 100
+    T = 100
     Y = np.arange(T, dtype=float)[None, :]  # y_t = t
     dates = pd.date_range("2021-01-01", periods=T, freq="D")
     o = 70
