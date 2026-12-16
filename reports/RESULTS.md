@@ -111,7 +111,7 @@ XGBoost quantile model on the test window: coverage of the 80% interval = 0.8465
 Test-window WAPE is higher than on the development folds for every model except the 28-day moving average (0.239 → 0.208), so this window is harder for the stronger models. The ranking of XGBoost first and Random Forest second is unchanged. Ridge, which was clearly worse than the seasonal MA on the development folds, is roughly level with it on the test window.
 
 ## Limitations
-Sales are censored demand; store × family aggregation hides item intermittency; one retailer and country (M5 replication pending); the earthquake-period robustness (E7) and a statistical (ETS) baseline remain to be run; 2-CPU compute limited the ablation to two folds.
+Sales are censored demand; store × family aggregation hides item intermittency; one retailer and country (M5 replication pending); (v0.2 text: the earthquake stress fold and the ETS baseline were later run in v0.3, see the sections below); 2-CPU compute limited the ablation to two folds.
 
 
 ---
@@ -273,6 +273,8 @@ By promotion status of the target cell:
 | holiday       | 2016-12-15 | seasonal_ma_4w    | 0.3500 |  1.2948 | 198.8275 |
 | holiday       | 2016-12-15 | seasonal_naive_7  | 0.3573 |  1.3119 | 203.0022 |
 | holiday       | 2016-12-15 | xgboost           | 0.2284 |  0.5220 | 129.7435 |
+
+Reading (one 16-day window each, no interval, so preliminary): during the April 2016 earthquake window XGBoost was worse than the seasonal 4-week MA (WAPE 0.290 vs 0.253): a sudden, unannounced demand shock is not represented in its features. Over Christmas 2016 it was better than every baseline (WAPE 0.228), consistent with its calendar and holiday features.
 
 ## Conformal calibration of the 80% intervals (development folds 2–4; calibration on earlier folds)
 

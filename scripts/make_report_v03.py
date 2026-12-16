@@ -137,6 +137,8 @@ By promotion status of the target cell:
 
 {md(stress.round(4))}
 
+Reading (one 16-day window each, no interval, so preliminary): during the April 2016 earthquake window XGBoost was worse than the seasonal 4-week MA (WAPE {stress.set_index(['stress_fold', 'model']).loc[('quake', 'xgboost'), 'WAPE']:.3f} vs {stress.set_index(['stress_fold', 'model']).loc[('quake', 'seasonal_ma_4w'), 'WAPE']:.3f}): a sudden, unannounced demand shock is not represented in its features. Over Christmas 2016 it was better than every baseline (WAPE {stress.set_index(['stress_fold', 'model']).loc[('holiday', 'xgboost'), 'WAPE']:.3f}), consistent with its calendar and holiday features.
+
 ## Conformal calibration of the 80% intervals (development folds 2–4; calibration on earlier folds)
 
 {md(conf.round(4), True)}

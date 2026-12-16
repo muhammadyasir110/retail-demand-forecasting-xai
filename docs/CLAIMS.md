@@ -1,4 +1,4 @@
-# Claims register — retail-demand-forecasting-xai (v0.5.0, 2026-12-16)
+# Claims register — retail-demand-forecasting-xai (v0.5.3, 2026-12-16)
 
 Every headline number, its evidence class and where to verify it. Classes: **Verified** = experimental result on real Favorita data, regenerated and cross-checked by `validation/recompute_headlines.py` (author-side, not independent) · **Preliminary** = executed, but rests on one run or one configuration · **Pending** = not yet run · **Withdrawn / superseded** = no longer supported, kept for the record.
 
@@ -22,5 +22,6 @@ Units: 1,782 Favorita store × product-family daily series (54 stores × 33 fami
 | 14 | M5 replication (store_dept and item_store levels, RMSSE) | **Pending**: pipeline implemented and tested on synthetic data; requires the owner to accept the Kaggle M5 rules | `rdf/m5.py`, `scripts/run_m5.py`, `docs/RESEARCH_DESIGN.md` |
 | 15 | v0.2 failure-case reading "WAPE > 0.34 for lumpy and erratic series" | Withdrawn (wrong demand-class labels; erratic XGBoost WAPE is 0.275 after correction) | RESULTS E6/E7 |
 | 16 | Independent external reproduction | **Pending** | `validation/REPRODUCE.md` |
+| 17 | Stress periods fixed before seeing results (one 16-day window each): during the April 2016 earthquake XGBoost was **worse** than the seasonal MA (WAPE 0.290 vs 0.253); over Christmas 2016 it was better than all baselines (0.228 vs ≥ 0.325) | Preliminary (single window each, no interval) | `e7_stress_folds.csv`, RESULTS "Stress folds" |
 
 Not claimed: causal promotion effects, business value of forecasts, deployment, publication, or results on other retailers.

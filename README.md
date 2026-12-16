@@ -2,7 +2,25 @@
 
 Research code for forecasting daily unit sales of 1,782 store × product-family series (Corporación Favorita, Ecuador) 1–16 days ahead. It covers leakage-checked rolling-origin evaluation, a single untouched final test, quantile uncertainty with a conformal-calibration study, SHAP explanations, robustness analysis and an evidence-based decision on a Temporal CNN.
 
-**Status (v0.5.2, 2026-12-16):** every headline claim with its evidence class (verified, simulated, preliminary, pending, withdrawn) is in [docs/CLAIMS.md](docs/CLAIMS.md); completion gates are in [docs/COMPLETION_GATES.md](docs/COMPLETION_GATES.md). **Independent validation is pending**; the external reproduction package is [validation/REPRODUCE.md](validation/REPRODUCE.md). The M5 benchmark is implemented but **not run** (data access pending). Changes: [CHANGELOG.md](CHANGELOG.md). All results and their caveats are in [reports/RESULTS.md](reports/RESULTS.md), generated from experiment outputs by `scripts/make_report_v03.py`. This README contains no hand-typed results. The companion project [inventory-risk-optimization](https://github.com/muhammadyasir110/inventory-risk-optimization) uses these forecasts for simulated replenishment decisions.
+**Status (v0.5.3, 2026-12-16):** complete within its stated Favorita scope; the M5 benchmark is **pending**; independent validation is **pending**. Every headline claim with its evidence class (verified, simulated, preliminary, pending, withdrawn) is in [docs/CLAIMS.md](docs/CLAIMS.md); completion gates are in [docs/COMPLETION_GATES.md](docs/COMPLETION_GATES.md). The external reproduction package is [validation/REPRODUCE.md](validation/REPRODUCE.md). The M5 benchmark is implemented but **not run** (data access pending). Changes: [CHANGELOG.md](CHANGELOG.md). All results and their caveats are in [reports/RESULTS.md](reports/RESULTS.md), generated from experiment outputs by `scripts/make_report_v03.py`. The numbers in *Results at a glance* below are copied from `docs/CLAIMS.md`, which links each one to its evidence file; `validation/recompute_headlines.py` re-derives them. The companion project [inventory-risk-optimization](https://github.com/muhammadyasir110/inventory-risk-optimization) uses these forecasts for simulated replenishment decisions.
+
+## Results at a glance (real Favorita sales; verified unless marked)
+
+| Finding | Value |
+|---|---|
+| Mean development WAPE (4 rolling origins) | XGBoost 0.123 · Random Forest 0.130 · seasonal 4-week MA 0.143 · ETS(A,N,A) 0.164 |
+| XGBoost − seasonal MA, pooled development | −0.020, 95% CI −0.036 to −0.005 (stores, families and dates resampled) |
+| Final test, evaluated once | XGBoost 0.143 vs seasonal MA 0.176; difference −0.033, 95% CI −0.057 to −0.010 |
+| 80% quantile intervals | 86.4% coverage on development folds (over-coverage), 84.6% on the final test |
+| Conformal recalibration | No variant improves the interval score (negative result); no guarantee under temporal dependence |
+| Stress periods (preliminary, one window each) | Earthquake, April 2016: XGBoost **worse** than the seasonal MA (0.290 vs 0.253). Christmas 2016: better than all baselines (0.228) |
+| Temporal CNN | Worse in 4/4 folds (0.163); rejected by a rule fixed in advance |
+| Withdrawn in v0.5 | Single-fold superiority; XGBoost better on erratic series; Random Forest better than, and ETS worse than, the seasonal MA |
+| M5 benchmark | **Pending** (pipeline tested on synthetic data only; no M5 result exists) |
+
+**Contribution.** This is a carefully evaluated forecasting study, not a new algorithm. It provides a leakage-checked comparison of statistical, tree-based and neural forecasters on 1,782 series, with honest uncertainty: dependence-aware intervals, a calibration study with a negative result, and explanation stability. Its forecasts drive the companion decision study [inventory-risk-optimization](https://github.com/muhammadyasir110/inventory-risk-optimization). The work is not peer-reviewed and has not been independently reproduced.
+
+**For reviewers.** Start with `docs/CLAIMS.md` (claims and evidence), `reports/RESULTS.md` (all tables), and `validation/REPRODUCE.md` (step-by-step reproduction with expected values). The Kaggle data must be downloaded separately (`docs/DATASET.md`).
 
 ## Research questions
 RQ1 accuracy vs horizon; RQ2 feature-group contribution; RQ3 calibrated uncertainty; RQ4 stability of explanations; RQ5 heterogeneity across demand patterns. Details: [docs/RESEARCH_DESIGN.md](docs/RESEARCH_DESIGN.md), which includes a dated change log of every protocol decision.
@@ -54,7 +72,7 @@ streamlit run app/streamlit_app.py
 ![App in public mode](docs/figures/app_public_mode.png)
 
 ## Limitations
-Sales are censored demand. There is one retailer and one country, and the M5 replication is pending (it needs acceptance of the Kaggle M5 rules; no M5 result exists). Conformal intervals reach marginal but not conditional coverage, and no coverage guarantee holds under temporal dependence. SHAP is associational. Compute limited some experiments, which is noted where it applies.
+Sales are censored demand. There is one retailer and one country. The model fails to anticipate sudden shocks such as the 2016 earthquake, and the M5 replication is pending (it needs acceptance of the Kaggle M5 rules; no M5 result exists). Conformal intervals reach marginal but not conditional coverage, and no coverage guarantee holds under temporal dependence. SHAP is associational. Compute limited some experiments, which is noted where it applies.
 
 ## Citation and licence
-Code: MIT ([LICENSE](LICENSE)). Data: Kaggle competition rules (not included). Cite via [CITATION.cff](CITATION.cff).
+Code: MIT ([LICENSE](LICENSE)); the licence covers the code in this repository only. Data: Kaggle competition rules; the data and anything derived from it are not included and are not covered by the MIT licence. Cite via [CITATION.cff](CITATION.cff).

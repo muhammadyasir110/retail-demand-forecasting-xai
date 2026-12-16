@@ -138,7 +138,7 @@ Spearman rank correlation of feature importances between folds: {min(e5['fold_ra
 {final_txt}
 
 ## Limitations
-Sales are censored demand; store × family aggregation hides item intermittency; one retailer and country (M5 replication pending); the earthquake-period robustness (E7) and a statistical (ETS) baseline remain to be run; 2-CPU compute limited the ablation to two folds.
+Sales are censored demand; store × family aggregation hides item intermittency; one retailer and country (M5 replication pending); (v0.2 text: the earthquake stress fold and the ETS baseline were later run in v0.3, see the sections below); 2-CPU compute limited the ablation to two folds.
 """
 (R / "RESULTS.md").write_text(text)
 print("written")
