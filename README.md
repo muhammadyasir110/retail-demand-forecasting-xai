@@ -2,7 +2,7 @@
 
 Research code for forecasting daily unit sales of 1,782 store × product-family series (Corporación Favorita, Ecuador) 1–16 days ahead. It covers leakage-checked rolling-origin evaluation, a single untouched final test, quantile uncertainty with a conformal-calibration study, SHAP explanations, robustness analysis and an evidence-based decision on a Temporal CNN.
 
-**Status (v0.5.0, 2026-12-16):** every headline claim with its evidence class (verified, simulated, preliminary, pending, withdrawn) is in [docs/CLAIMS.md](docs/CLAIMS.md); completion gates are in [docs/COMPLETION_GATES.md](docs/COMPLETION_GATES.md). **Independent validation is pending**; the external reproduction package is [validation/REPRODUCE.md](validation/REPRODUCE.md). The M5 benchmark is implemented but **not run** (data access pending). Changes: [CHANGELOG.md](CHANGELOG.md). All results and their caveats are in [reports/RESULTS.md](reports/RESULTS.md), generated from experiment outputs by `scripts/make_report_v03.py`. This README contains no hand-typed results. The companion project [inventory-risk-optimization](https://github.com/muhammadyasir110/inventory-risk-optimization) uses these forecasts for simulated replenishment decisions.
+**Status (v0.5.2, 2026-12-16):** every headline claim with its evidence class (verified, simulated, preliminary, pending, withdrawn) is in [docs/CLAIMS.md](docs/CLAIMS.md); completion gates are in [docs/COMPLETION_GATES.md](docs/COMPLETION_GATES.md). **Independent validation is pending**; the external reproduction package is [validation/REPRODUCE.md](validation/REPRODUCE.md). The M5 benchmark is implemented but **not run** (data access pending). Changes: [CHANGELOG.md](CHANGELOG.md). All results and their caveats are in [reports/RESULTS.md](reports/RESULTS.md), generated from experiment outputs by `scripts/make_report_v03.py`. This README contains no hand-typed results. The companion project [inventory-risk-optimization](https://github.com/muhammadyasir110/inventory-risk-optimization) uses these forecasts for simulated replenishment decisions.
 
 ## Research questions
 RQ1 accuracy vs horizon; RQ2 feature-group contribution; RQ3 calibrated uncertainty; RQ4 stability of explanations; RQ5 heterogeneity across demand patterns. Details: [docs/RESEARCH_DESIGN.md](docs/RESEARCH_DESIGN.md), which includes a dated change log of every protocol decision.
@@ -54,7 +54,7 @@ streamlit run app/streamlit_app.py
 ![App in public mode](docs/figures/app_public_mode.png)
 
 ## Limitations
-Sales are censored demand. There is one retailer and one country, and the M5 replication is blocked on data access. Conformal intervals reach marginal but not conditional coverage, and no coverage guarantee holds under temporal dependence. SHAP is associational. Compute limited some experiments, which is noted where it applies.
+Sales are censored demand. There is one retailer and one country, and the M5 replication is pending (it needs acceptance of the Kaggle M5 rules; no M5 result exists). Conformal intervals reach marginal but not conditional coverage, and no coverage guarantee holds under temporal dependence. SHAP is associational. Compute limited some experiments, which is noted where it applies.
 
 ## Citation and licence
 Code: MIT ([LICENSE](LICENSE)). Data: Kaggle competition rules (not included). Cite via [CITATION.cff](CITATION.cff).
