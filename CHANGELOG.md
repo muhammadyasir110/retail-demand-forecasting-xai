@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.6.0 — 2026-12-16 (tests and documentation)
+- New `tests/test_critical_paths.py` (5 tests): forecast clipping in scoring, per-segment scoring, panel demand classification, deterministic TCN training with best-epoch restore on the inner validation split, batch-invariant TCN prediction. Tests 36 → 41; line coverage of `rdf/` 88% → 96% (author-side measurement).
+- README results table: sparse-series row added (65 "insufficient" series, XGBoost ΔWAPE +1.44 vs seasonal MA; descriptive, already claim 8).
+- M5 access re-checked: still blocked by the Kaggle competition rules, which only the owner can accept. No M5 result exists.
+- Release v0.5.5 published on GitHub (owner-authorised web release, 2026-12-16). No research result changed.
+
 ## v0.5.5 — 2026-12-16 (rights correction)
 - **Licence corrected at the owner's instruction.** The MIT `LICENSE` file is removed from the current tree; the owner's position is *publicly viewable — all rights reserved — no general reuse permission granted* (`NOTICE.md`). The README rights section and `CITATION.cff` were updated accordingly.
 - The MIT licence file was introduced in commit `cf7b677` (15 December 2026) without an explicit licence choice by the owner, and it is present in every later commit up to v0.5.4. Those commits remain in the public history (no history rewrite, no force push). This change applies from this commit onward and does not claim to withdraw permissions already granted under the MIT licence for copies of earlier versions.
