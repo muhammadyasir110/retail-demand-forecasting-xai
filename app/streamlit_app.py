@@ -63,8 +63,9 @@ with tabs[0]:
 **Limitations.**
 - Sales are censored demand.
 - The data covers one retailer and one country.
-- The M5 replication is blocked on data access.
+- The M5 replication is pending (it needs acceptance of the Kaggle M5 rules).
 - Conformal intervals reach marginal but not conditional calibration.
+- Confidence intervals resample stores, families and dates (v0.5); claims and their evidence class: docs/CLAIMS.md.
 """)
     s = jsn("final_test_meta.json")
     if s:

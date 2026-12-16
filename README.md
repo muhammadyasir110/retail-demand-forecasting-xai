@@ -48,6 +48,11 @@ streamlit run app/streamlit_app.py
 ## Application
 `app/streamlit_app.py` covers model comparison, horizon curves, robustness, interval calibration, SHAP and the TCN decision. Without the Kaggle-derived files it runs in **public mode** (aggregated reports only); series-level views need the local pipeline.
 
+
+**Local demo.** `RDF_PUBLIC_MODE=1 streamlit run app/streamlit_app.py` shows aggregated results only (public mode); without the env variable and with locally built Kaggle-derived files, the app adds live per-series views. It is not deployed publicly because those views depend on Kaggle data that may not be redistributed.
+
+![App in public mode](docs/figures/app_public_mode.png)
+
 ## Limitations
 Sales are censored demand. There is one retailer and one country, and the M5 replication is blocked on data access. Conformal intervals reach marginal but not conditional coverage, and no coverage guarantee holds under temporal dependence. SHAP is associational. Compute limited some experiments, which is noted where it applies.
 
