@@ -1,4 +1,4 @@
-# Explainable Machine Learning for Multi-Horizon Retail Demand Forecasting
+# Explainable Multi-Horizon Retail Demand Forecasting
 
 Research code for forecasting daily unit sales of 1,782 store × product-family series (Corporación Favorita, Ecuador) 1–16 days ahead. It covers leakage-checked rolling-origin evaluation, a single untouched final test, quantile uncertainty with a conformal-calibration study, SHAP explanations, robustness analysis and an evidence-based decision on a Temporal CNN.
 

@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this code, please cite it as below."
-title: "Explainable Machine Learning for Multi-Horizon Retail Demand Forecasting"
+title: "Explainable Multi-Horizon Retail Demand Forecasting"
 authors:
   - family-names: Yasir
     given-names: Muhammad
