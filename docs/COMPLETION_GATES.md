@@ -1,4 +1,4 @@
-# Completion gates — retail-demand-forecasting-xai (v0.5.2, 2026-12-16)
+# Completion gates — retail-demand-forecasting-xai (v0.5.4, 2026-12-16)
 
 Status values: **Met** (evidence linked) · **Partially met** · **Pending** · **Blocked** (reason given). Author-side checks are never counted as independent validation.
 
@@ -11,5 +11,5 @@ Status values: **Met** (evidence linked) · **Partially met** · **Pending** · 
 | E. Independent validation | **Pending** | No other person or institution has re-run the pipeline. Package: `validation/REPRODUCE.md` (with expected values and tolerances), `docs/CLAIMS.md` |
 | F. Documentation complete | Met (M5 marked pending) | README, RESULTS (generated), CLAIMS, RESEARCH_DESIGN, DATASET, DEPLOYMENT, CHANGELOG, this file |
 | G. Research package ready | Partially met | Results, methods, limitations and claims register are written. Missing: independent validation, M5 replication, a wider literature review. Not submitted anywhere |
-| H. Private GitHub repository published and verified | Met, except tags | https://github.com/muhammadyasir110/retail-demand-forecasting-xai created as PRIVATE on 2026-12-16; `main` pushed with full history; a fresh clone of the remote has the same commit set and file tree as the local repository and no data files. Release tags (v0.2-baseline, v0.3.0, v0.5.0, v0.5.1) exist locally but are not on GitHub: the tag push was refused by the publishing session's network policy, and creating them as GitHub releases was not carried out |
-| I. Portfolio / demo readiness | Partially met | Local Streamlit app (`app/`) runs on the aggregated reports; no public deployment, because the live views depend on Kaggle data that may not be redistributed |
+| H. Public GitHub release | Met, except tags | https://github.com/muhammadyasir110/retail-demand-forecasting-xai — created 2026-12-16 as private, made **public** on 2026-12-16 after a full-history security and licensing audit; verified from an unauthenticated session (repository page, README, CLAIMS, REPRODUCE, RESULTS, LICENSE and commit history return HTTP 200 while a private control repository returns 404; anonymous clone matches `main`). Release tags (v0.2-baseline … v0.5.3) are local only: the tag push was refused by the publishing session's network policy. Owner-side command: `git push origin --tags` |
+| I. Portfolio / demo readiness | Completed within scope | Project page on https://yasirkhanmazari.vercel.app with public GitHub links; local Streamlit demo; no public live demo, because it would need the Kaggle data |

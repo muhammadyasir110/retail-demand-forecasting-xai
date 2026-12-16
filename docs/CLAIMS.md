@@ -1,4 +1,4 @@
-# Claims register — retail-demand-forecasting-xai (v0.5.3, 2026-12-16)
+# Claims register — retail-demand-forecasting-xai (v0.5.4, 2026-12-16)
 
 Every headline number, its evidence class and where to verify it. Classes: **Verified** = experimental result on real Favorita data, regenerated and cross-checked by `validation/recompute_headlines.py` (author-side, not independent) · **Preliminary** = executed, but rests on one run or one configuration · **Pending** = not yet run · **Withdrawn / superseded** = no longer supported, kept for the record.
 
