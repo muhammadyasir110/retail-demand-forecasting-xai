@@ -74,5 +74,6 @@ streamlit run app/streamlit_app.py
 ## Limitations
 Sales are censored demand. There is one retailer and one country. The model fails to anticipate sudden shocks such as the 2016 earthquake, and the M5 replication is pending (it needs acceptance of the Kaggle M5 rules; no M5 result exists). Conformal intervals reach marginal but not conditional coverage, and no coverage guarantee holds under temporal dependence. SHAP is associational. Compute limited some experiments, which is noted where it applies.
 
-## Citation and licence
-Code: MIT ([LICENSE](LICENSE)); the licence covers the code in this repository only. Data: Kaggle competition rules; the data and anything derived from it are not included and are not covered by the MIT licence. Cite via [CITATION.cff](CITATION.cff).
+## Citation and rights
+
+**Publicly viewable — all rights reserved — no general reuse permission granted.** The code and documentation are published for inspection only; no licence to use, modify, redistribute or incorporate them is granted, and such use requires prior written permission from the author (see [NOTICE.md](NOTICE.md)). Versions from 15 December 2026 up to the rights correction of 16 December 2026 carried an MIT licence file; those commits remain in the history, and [NOTICE.md](NOTICE.md) explains that this change does not claim to withdraw permissions already granted for copies of those versions. Data: Kaggle competition rules; the data and anything derived from it are not included. Cite via [CITATION.cff](CITATION.cff).
